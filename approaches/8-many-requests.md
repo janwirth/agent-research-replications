@@ -1,5 +1,7 @@
 # 8. Many requests in one message
 
+> This is the plan from before the trial. Our result: [runs/8-many-requests/RESULT.md](../runs/8-many-requests/RESULT.md).
+
 Our own experiment. There is no paper to reproduce, so section 1 shows what is close and what is still open.
 
 ## 1. What is known

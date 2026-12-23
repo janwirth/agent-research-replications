@@ -1,5 +1,7 @@
 # 4. Overclaiming: how often is "done" false?
 
+> This is the plan from before the trial. Our result: [runs/4-overclaiming/RESULT.md](../runs/4-overclaiming/RESULT.md).
+
 Paper: [Quantifying Overclaiming Propensity in Frontier LLM Agents](https://arxiv.org/abs/2609.20812), version 3 of 22 September 2026. Plan of 23 December 2026, no model was called.
 
 ## 1. The finding

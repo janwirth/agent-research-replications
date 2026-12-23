@@ -1,4 +1,6 @@
 # 7. How many instructions can a model follow at once?
+
+> This is the plan from before the trial. Our result: [runs/7-many-instructions/RESULT.md](../runs/7-many-instructions/RESULT.md).
 Paper: [How Many Instructions Can LLMs Follow at Once?](https://arxiv.org/abs/2507.11538) (IFScale, July 2025). Public: [project page](https://distylai.github.io/IFScale/), and [code, word list and all outputs](https://github.com/distylai/distylai.github.io) (the README there says MIT, there is no license file).
 
 ## 1. The finding
