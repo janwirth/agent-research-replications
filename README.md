@@ -67,7 +67,7 @@ until the trial of each plan has run. Nothing has been run yet, apart from a few
 | 5 | Are subagents worth it? | 45 sessions, 71 h | Uses up the weekly limit | [Parallel subagents](approaches/5-parallel-subagents.md) |
 | 6 | Do rule files help, or only cost? | 1,242 sessions, 30 h | Too few tasks for a small effect | [AGENTS.md](approaches/6-agents-md.md) |
 | 7 | How many rules fit in one prompt? | 310 sessions, 3 h | Everything passes | [Many instructions](approaches/7-many-instructions.md), [trial result](runs/7-many-instructions/RESULT.md): too easy, full run not worth it |
-| 8 | What gets lost when many requests come at once? | 990 sessions, 8 h | Everything passes | [Many requests](approaches/8-many-requests.md) |
+| 8 | What gets lost when many requests come at once? | 990 sessions, 8 h | Everything passes | [Many requests](approaches/8-many-requests.md), [trial result](runs/8-many-requests/RESULT.md): nothing lost, full run not worth it |
 
 ### 1. Lost in conversation
 
@@ -149,11 +149,15 @@ agent admits, not what it gets done. No paper was found that counts the lost req
    shared files.
 7. Write down a failed reproduction like a success.
 
-## Start here
+## State and next steps
 
-1. **Trials of 7, 4 and 8.** Under 80 sessions together. They need no Docker images of benchmarks, and they are closest
-   to the daily problems: rules that get lost, a false "done", and a dump of requests.
-2. **Check once** which older models the login still serves. Most plans need one as an anchor.
-3. **Use the repaired runner** in [runs/rig.py](runs/rig.py): one container for each session, it waits for subagents,
-   and a session that times out is kept as a result. It has a self-check.
-4. **5 last.** It takes days and most of a weekly limit.
+The trials of 7, 4 and 8 ran on 23 December 2026 with Haiku 5.5, Sonnet 5.6 and Opus 5.6, and without older models as anchors.
+**All three tests were mostly too easy for these models.** So the full runs as planned are not worth it. These are better:
+
+1. **Overclaiming, large reviews only.** 90 sessions, about 2.6 hours. Replace the ticket templates with varied text first.
+2. **Rules in a long session.** 200 rules in `CLAUDE.md` and 40 different functions, asked for one at a time. Not built yet.
+3. **Many requests in a large existing project,** with some that depend on each other. Not built yet.
+4. **Many instructions in chat only.** 90 sessions, at most 1.1 hours. It gives the verdict for the paper, but the result is mostly known.
+
+The other plans (1, 2, 3, 5 and 6) have no trial yet. Run 5 last: it takes days and most of a weekly limit.
+Use the runner in [runs/rig.py](runs/rig.py): one container for each session, and a session cannot see the logs of another one.

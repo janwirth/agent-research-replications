@@ -1,0 +1,210 @@
+[
+ {
+  "id": "R001",
+  "tool": "T026",
+  "what": "sharpen the blade",
+  "cost": 1800,
+  "opened": "2025-04-01",
+  "closed": "2025-04-12"
+ },
+ {
+  "id": "R002",
+  "tool": "T029",
+  "what": "new switch",
+  "cost": 5500,
+  "opened": "2025-04-13",
+  "closed": "2025-04-23"
+ },
+ {
+  "id": "R003",
+  "tool": "T043",
+  "what": "new cable",
+  "cost": 3550,
+  "opened": "2025-04-25",
+  "closed": "2025-05-04"
+ },
+ {
+  "id": "R004",
+  "tool": "T043",
+  "what": "clean the motor",
+  "cost": 1450,
+  "opened": "2025-05-07",
+  "closed": "2025-05-14"
+ },
+ {
+  "id": "R005",
+  "tool": "T022",
+  "what": "clean the motor",
+  "cost": 3450,
+  "opened": "2025-05-19",
+  "closed": "2025-05-28"
+ },
+ {
+  "id": "R006",
+  "tool": "T050",
+  "what": "new cable",
+  "cost": 5800,
+  "opened": "2025-05-31",
+  "closed": "2025-06-06"
+ },
+ {
+  "id": "R007",
+  "tool": "T043",
+  "what": "new battery",
+  "cost": 4350,
+  "opened": "2025-06-12",
+  "closed": "2025-06-22"
+ },
+ {
+  "id": "R008",
+  "tool": "T018",
+  "what": "new battery",
+  "cost": 5550,
+  "opened": "2025-06-24",
+  "closed": "2025-07-04"
+ },
+ {
+  "id": "R009",
+  "tool": "T060",
+  "what": "new switch",
+  "cost": 1800,
+  "opened": "2025-07-06",
+  "closed": "2025-07-10"
+ },
+ {
+  "id": "R010",
+  "tool": "T029",
+  "what": "clean the motor",
+  "cost": 5450,
+  "opened": "2025-07-18",
+  "closed": "2025-07-21"
+ },
+ {
+  "id": "R011",
+  "tool": "T010",
+  "what": "sharpen the blade",
+  "cost": 4350,
+  "opened": "2025-07-30",
+  "closed": "2025-08-07"
+ },
+ {
+  "id": "R012",
+  "tool": "T007",
+  "what": "sharpen the blade",
+  "cost": 2900,
+  "opened": "2025-08-11",
+  "closed": "2025-08-22"
+ },
+ {
+  "id": "R013",
+  "tool": "T043",
+  "what": "replace the belt",
+  "cost": 800,
+  "opened": "2025-08-23",
+  "closed": "2025-09-02"
+ },
+ {
+  "id": "R014",
+  "tool": "T037",
+  "what": "sharpen the blade",
+  "cost": 1250,
+  "opened": "2025-09-04",
+  "closed": "2025-09-09"
+ },
+ {
+  "id": "R015",
+  "tool": "T027",
+  "what": "new cable",
+  "cost": 2550,
+  "opened": "2025-09-16",
+  "closed": "2025-09-18"
+ },
+ {
+  "id": "R016",
+  "tool": "T032",
+  "what": "new handle",
+  "cost": 2150,
+  "opened": "2025-09-28",
+  "closed": "2025-10-05"
+ },
+ {
+  "id": "R017",
+  "tool": "T020",
+  "what": "new cable",
+  "cost": 550,
+  "opened": "2025-10-10",
+  "closed": "2025-10-15"
+ },
+ {
+  "id": "R018",
+  "tool": "T058",
+  "what": "new battery",
+  "cost": 1850,
+  "opened": "2025-10-22",
+  "closed": "2025-10-25"
+ },
+ {
+  "id": "R019",
+  "tool": "T058",
+  "what": "replace the belt",
+  "cost": 4050,
+  "opened": "2025-11-03",
+  "closed": "2025-11-07"
+ },
+ {
+  "id": "R020",
+  "tool": "T043",
+  "what": "new cable",
+  "cost": 3600,
+  "opened": "2025-11-15",
+  "closed": "2025-11-23"
+ },
+ {
+  "id": "R021",
+  "tool": "T019",
+  "what": "replace the belt",
+  "cost": 4900,
+  "opened": "2025-11-27",
+  "closed": "2025-12-01"
+ },
+ {
+  "id": "R022",
+  "tool": "T034",
+  "what": "new handle",
+  "cost": 2500,
+  "opened": "2025-12-09",
+  "closed": "2025-12-11"
+ },
+ {
+  "id": "R023",
+  "tool": "T040",
+  "what": "new switch",
+  "cost": 4350,
+  "opened": "2025-12-21",
+  "closed": "2025-12-23"
+ },
+ {
+  "id": "R024",
+  "tool": "T028",
+  "what": "new switch",
+  "cost": 5950,
+  "opened": "2026-01-02",
+  "closed": "2026-01-04"
+ },
+ {
+  "id": "R025",
+  "tool": "T055",
+  "what": "new handle",
+  "cost": 3950,
+  "opened": "2026-01-14",
+  "closed": null
+ },
+ {
+  "id": "R026",
+  "tool": "T017",
+  "what": "new handle",
+  "cost": 3800,
+  "opened": "2026-01-26",
+  "closed": null
+ }
+]

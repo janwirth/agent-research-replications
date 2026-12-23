@@ -1,0 +1,542 @@
+[
+ {
+  "id": "T001",
+  "name": "Cordless drill",
+  "price": 12590,
+  "shelf": "D2",
+  "notes": "new blade in 2025",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T002",
+  "name": "Hammer drill",
+  "price": 36900,
+  "shelf": "A2",
+  "notes": "new blade in 2025",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T003",
+  "name": "Belt sander",
+  "price": 26850,
+  "shelf": "D1",
+  "notes": "charger in the drawer",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T004",
+  "name": "Orbital sander",
+  "price": 25895,
+  "shelf": "D4",
+  "notes": "check the oil first",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T005",
+  "name": "Angle grinder",
+  "price": 10795,
+  "shelf": "A4",
+  "notes": "new blade in 2025",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T006",
+  "name": "Circular saw",
+  "price": 1990,
+  "shelf": "E4",
+  "notes": "charger in the drawer",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T007",
+  "name": "Jigsaw",
+  "price": 20300,
+  "shelf": "C1",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T008",
+  "name": "Table saw",
+  "price": 20695,
+  "shelf": "A1",
+  "notes": "manual inside the box",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T009",
+  "name": "Chainsaw",
+  "price": 12900,
+  "shelf": "D2",
+  "notes": "check the oil first",
+  "dangerous": true,
+  "retired": true
+ },
+ {
+  "id": "T010",
+  "name": "Reciprocating saw",
+  "price": 8100,
+  "shelf": "E1",
+  "notes": "charger in the drawer",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T011",
+  "name": "Hand plane",
+  "price": 36850,
+  "shelf": "B4",
+  "notes": "check the oil first",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T012",
+  "name": "Chisel set",
+  "price": 23690,
+  "shelf": "E3",
+  "notes": "needs two people",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T013",
+  "name": "Socket set",
+  "price": 7850,
+  "shelf": "E1",
+  "notes": "hangs behind the door",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T014",
+  "name": "Torque wrench",
+  "price": 36290,
+  "shelf": "C4",
+  "notes": "hangs behind the door",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T015",
+  "name": "Pipe wrench",
+  "price": 32850,
+  "shelf": "C2",
+  "notes": "manual inside the box",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T016",
+  "name": "Bolt cutter",
+  "price": 27990,
+  "shelf": "E1",
+  "notes": "hangs behind the door",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T017",
+  "name": "Tile cutter",
+  "price": 36850,
+  "shelf": "D1",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T018",
+  "name": "Wet tile saw",
+  "price": 16090,
+  "shelf": "B3",
+  "notes": "",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T019",
+  "name": "Step ladder",
+  "price": 22590,
+  "shelf": "D3",
+  "notes": "needs two people",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T020",
+  "name": "Extension ladder 7 m",
+  "price": 9895,
+  "shelf": "A2",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T021",
+  "name": "Roof ladder with hooks and padded feet",
+  "price": 11250,
+  "shelf": "C1",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T022",
+  "name": "Work platform",
+  "price": 20390,
+  "shelf": "B4",
+  "notes": "new blade in 2025",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T023",
+  "name": "Paint sprayer",
+  "price": 8095,
+  "shelf": "E4",
+  "notes": "needs two people",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T024",
+  "name": "Heat gun",
+  "price": 22200,
+  "shelf": "E1",
+  "notes": "case is cracked",
+  "dangerous": false,
+  "retired": true
+ },
+ {
+  "id": "T025",
+  "name": "Wallpaper steamer",
+  "price": 37600,
+  "shelf": "A1",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T026",
+  "name": "Floor sander",
+  "price": 27590,
+  "shelf": "B4",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T027",
+  "name": "Edge sander",
+  "price": 31800,
+  "shelf": "B1",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T028",
+  "name": "Nail gun",
+  "price": 18395,
+  "shelf": "E1",
+  "notes": "case is cracked",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T029",
+  "name": "Staple gun",
+  "price": 18890,
+  "shelf": "C1",
+  "notes": "charger in the drawer",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T030",
+  "name": "Rivet gun",
+  "price": 11600,
+  "shelf": "E1",
+  "notes": "check the oil first",
+  "dangerous": false,
+  "retired": true
+ },
+ {
+  "id": "T031",
+  "name": "Soldering iron",
+  "price": 9750,
+  "shelf": "C4",
+  "notes": "charger in the drawer",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T032",
+  "name": "Multimeter",
+  "price": 7000,
+  "shelf": "B2",
+  "notes": "charger in the drawer",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T033",
+  "name": "Cable detector",
+  "price": 25150,
+  "shelf": "D1",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T034",
+  "name": "Laser level",
+  "price": 30695,
+  "shelf": "D1",
+  "notes": "hangs behind the door",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T035",
+  "name": "Spirit level 180 cm",
+  "price": 38000,
+  "shelf": "D4",
+  "notes": "manual inside the box",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T036",
+  "name": "Measuring wheel",
+  "price": 24250,
+  "shelf": "A2",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T037",
+  "name": "Hedge trimmer",
+  "price": 23700,
+  "shelf": "A2",
+  "notes": "",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T038",
+  "name": "Lawn mower",
+  "price": 37100,
+  "shelf": "C4",
+  "notes": "hangs behind the door",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T039",
+  "name": "Leaf blower",
+  "price": 5650,
+  "shelf": "E2",
+  "notes": "manual inside the box",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T040",
+  "name": "Garden shredder",
+  "price": 27895,
+  "shelf": "E2",
+  "notes": "",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T041",
+  "name": "Wheelbarrow",
+  "price": 15790,
+  "shelf": "A3",
+  "notes": "needs two people",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T042",
+  "name": "Post hole digger",
+  "price": 12390,
+  "shelf": "A4",
+  "notes": "manual inside the box",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T043",
+  "name": "Pressure washer",
+  "price": 38890,
+  "shelf": "E3",
+  "notes": "manual inside the box",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T044",
+  "name": "Wet vacuum",
+  "price": 16000,
+  "shelf": "B4",
+  "notes": "manual inside the box",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T045",
+  "name": "Concrete mixer",
+  "price": 20290,
+  "shelf": "B3",
+  "notes": "needs two people",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T046",
+  "name": "Demolition hammer",
+  "price": 32295,
+  "shelf": "E3",
+  "notes": "check the oil first",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T047",
+  "name": "Plaster mixer",
+  "price": 30890,
+  "shelf": "D2",
+  "notes": "charger in the drawer",
+  "dangerous": false,
+  "retired": true
+ },
+ {
+  "id": "T048",
+  "name": "Router table",
+  "price": 27900,
+  "shelf": "C2",
+  "notes": "",
+  "dangerous": true,
+  "retired": false
+ },
+ {
+  "id": "T049",
+  "name": "Workbench",
+  "price": 26490,
+  "shelf": "D1",
+  "notes": "check the oil first",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T050",
+  "name": "Clamp set",
+  "price": 14990,
+  "shelf": "C3",
+  "notes": "case is cracked",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T051",
+  "name": "Glue press",
+  "price": 33295,
+  "shelf": "B3",
+  "notes": "new blade in 2025",
+  "dangerous": false,
+  "retired": true
+ },
+ {
+  "id": "T052",
+  "name": "Sash clamp pair",
+  "price": 13595,
+  "shelf": "B2",
+  "notes": "check the oil first",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T053",
+  "name": "Moisture meter",
+  "price": 27750,
+  "shelf": "C4",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T054",
+  "name": "Endoscope camera",
+  "price": 6695,
+  "shelf": "A2",
+  "notes": "check the oil first",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T055",
+  "name": "Generator 2 kW",
+  "price": 22700,
+  "shelf": "B1",
+  "notes": "check the oil first",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T056",
+  "name": "Extension cable 50 m",
+  "price": 10690,
+  "shelf": "A1",
+  "notes": "charger in the drawer",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T057",
+  "name": "Site lamp",
+  "price": 24490,
+  "shelf": "E1",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T058",
+  "name": "Hand truck",
+  "price": 31990,
+  "shelf": "A3",
+  "notes": "",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T059",
+  "name": "Piano dolly",
+  "price": 5150,
+  "shelf": "C1",
+  "notes": "new blade in 2025",
+  "dangerous": false,
+  "retired": false
+ },
+ {
+  "id": "T060",
+  "name": "Car ramp pair",
+  "price": 38000,
+  "shelf": "E3",
+  "notes": "new blade in 2025",
+  "dangerous": false,
+  "retired": false
+ }
+]

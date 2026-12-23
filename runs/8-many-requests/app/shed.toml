@@ -1,0 +1,23 @@
+# Settings of the tool shed. Everything not named here has a default in shed/config.py.
+
+[library]
+name = "Northside Tool Shed"
+open_days = ["tue", "thu", "sat"]
+holidays = ["2025-12-25", "2026-01-01", "2026-04-04", "2026-05-14"]
+
+[loan]
+days = 14
+max_renewals = 2
+
+[fees]
+per_day = 50          # cents
+damage_share = 40     # percent of the price
+
+[deposit]
+share = 20            # percent of the price
+
+[remind]
+days_before = 3
+
+[backup]
+keep = 5
