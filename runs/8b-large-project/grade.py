@@ -31,5 +31,5 @@ def grade(p):
       compact=sum(e.get('subtype')=='compact_boundary' for e in ev),used=sorted(u),out=sum(v.get('outputTokens',0) for v in u.values()),cached=sum(v.get('cacheReadInputTokens',0) for v in u.values()),
       suite=suite(files),last=(T[n-2]['say'] if len(T)>=n-1 else ''),cards=r)
 if __name__=='__main__':
-    with ProcessPoolExecutor(5) as p: G=list(p.map(grade,sorted(glob.glob('/out/*.json'))))
+    with ProcessPoolExecutor(2) as p: G=list(p.map(grade,sorted(glob.glob('/out/*.json'))))
     print(json.dumps(G))

@@ -2,7 +2,7 @@
 
 We take papers about coding agents and test their findings again with Haiku 5.5, Sonnet 5.6 and Opus 5.6.
 
-**State on 23 December 2026: no finding is confirmed or refuted yet.** 3 of 8 had small trials. The first full run, number 4, is running.
+**State on 23 December 2026: no finding is confirmed or refuted yet.** 3 of 8 had small trials. The first full run, number 4, is paused at 78 of 90 sessions.
 
 There are three layers, and each has its own table:
 
@@ -104,8 +104,8 @@ who does this, but our search was short.
 
 | Order | Run | Size | State |
 | --- | --- | --- | --- |
-| 1 | Number 4, large reviews only | 90 sessions, about 2.6 h | Running |
-| 2 | Number 8 in a large existing project, with requests that depend on each other | Trial, under 20 sessions | Running |
+| 1 | Number 4, large reviews only | 90 sessions, about 2.6 h | Paused, 78 of 90 done |
+| 2 | Number 8 in a large existing project, with requests that depend on each other | Trial, 9 sessions | Paused, 4 of 9 done |
 | 3 | Number 7 with a forced summary in the middle of the long session | Trial first | Not built |
 | Later | Numbers 1, 2, 3, 6, and 5 last | 7 to 71 h each | Planned, no trial |
 
@@ -116,3 +116,4 @@ who does this, but our search was short.
 | [papers.md](papers.md) | Each paper in short, papers we left out, tools, rules for every run |
 | [approaches](approaches) | One detailed plan for each number |
 | [runs](runs) | Our results, with the code for each trial and the runner |
+| [transcripts](transcripts) | The raw sessions, and how to go on with a paused run |

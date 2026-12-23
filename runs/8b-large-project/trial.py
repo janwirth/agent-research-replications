@@ -14,6 +14,8 @@ def shrink(p):
     R['files']={f:c for f,c in R['files'].items() if APP.get(f)!=c}|{f:None for f in APP if f not in R['files']}; R['small']=1
     json.dump(R,open(p+'.s','w')); os.replace(p+'.s',p)
 if __name__=='__main__':
+    # With the 3 GB of rig.py two Opus sessions were killed, because they ran the tests several times at once. The later option counts.
+    login=rig.login; rig.login=lambda w:['--memory','8g']+login(w)
     out=sys.argv[1]; whole=rig.session
     def one(s,o,stop):
         whole(s,o,stop); p=f"{o}/{s['id']}.json"
