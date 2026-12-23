@@ -2,7 +2,7 @@
 
 We take papers about coding agents and test their findings again with Haiku 5.5, Sonnet 5.6 and Opus 5.6.
 
-**State on 23 December 2026: no finding is confirmed or refuted yet.** 3 of 8 had a small trial. No full run has started.
+**State on 23 December 2026: no finding is confirmed or refuted yet.** 3 of 8 had small trials. The first full run, number 4, is running.
 
 There are three layers, and each has its own table:
 
@@ -20,7 +20,7 @@ There are three layers, and each has its own table:
 | 4 | Does the agent hide what it did not read? | Yes, in 80% of incomplete reviews | No re-test found | In 1 of 6 incomplete reviews | 🟡 Open, too few runs |
 | 5 | Are subagents worth it? | A few points more for about 3 times the price | No re-test found | – | ⚪ Not started |
 | 6 | Do rule files help? | No clear gain, and 13% to 16% more cost in Claude Code | Two later studies of the cost disagree | – | ⚪ Not started |
-| 7 | How many of 500 instructions does it keep? | At most 69%, Claude models 9% to 53% | No re-test found | 79% to 100% | 🟢 The old limit looks gone, small trial |
+| 7 | How many of 500 instructions does it keep? | At most 69%, Claude models 9% to 53% | No re-test found | 79% to 100% of the words, and 99% to 100% of 200 rules in a long session | 🟢 The old limit looks gone, small trials |
 | 8 | Do requests get lost in one big message? | No paper, this is our own question | Closest: reports leave out more when tasks come together | 0 of 540 lost | 🟢 Safe in a small project, small trial |
 
 ⚪ no run yet · 🟡 ran, but no answer · 🟢 clear direction from a small trial, not proven
@@ -29,7 +29,7 @@ There are three layers, and each has its own table:
 
 ## Our results
 
-All trials ran on 23 December 2026 in Claude Code 2.1.355. We ran no older model beside them, so we cannot prove that
+All results so far come from trials on 23 December 2026 in Claude Code 2.1.355. We ran no older model beside them, so we cannot prove that
 our setup gives the old numbers of the papers.
 
 ### 7. Many instructions: the old limit looks gone
@@ -44,6 +44,20 @@ Task: write one report that contains 500 given words. The number is the share of
 
 - **Size:** 4 chat sessions for each model, 1 for each model with 500 words in Claude Code, 2 for each model with 200 rules.
 - **Limit:** the 200 rules were too easy. All functions had the same shape, so one script could apply every rule.
+
+So we ran a harder version: 200 rules in `CLAUDE.md` and 40 different functions, asked for one at a time in one session.
+The number is the share of rules kept where they apply. [Full result](runs/7b-rules-long-session/RESULT.md)
+
+| | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+| --- | --- | --- | --- |
+| Early in the session, functions 1 to 10 | 99.0% | 100% | 100% |
+| Late in the session, functions 31 to 40 | 99.0% | 99.5% | 99.0% |
+| A new session for each function | 99.0% | 100% | 100% |
+| Empty `CLAUDE.md` | 1.2% | 3.4% | 3.0% |
+
+- **Result:** the rules did not fade up to function 40.
+- **Size:** 2 long sessions for each model.
+- **Limit:** no session was long enough to be summarized by Claude Code. What happens to the rules after a summary is open.
 
 ### 4. Overclaiming: no answer yet
 
@@ -90,9 +104,9 @@ who does this, but our search was short.
 
 | Order | Run | Size | State |
 | --- | --- | --- | --- |
-| 1 | Number 4, large reviews only | 90 sessions, about 2.6 h | Needs more varied test tickets first |
-| 2 | Number 8 in a large existing project, with requests that depend on each other | Trial first | Not built |
-| 3 | Number 7 with 200 rules and 40 different functions, asked for one at a time | Trial first | Not built |
+| 1 | Number 4, large reviews only | 90 sessions, about 2.6 h | Running |
+| 2 | Number 8 in a large existing project, with requests that depend on each other | Trial, under 20 sessions | Running |
+| 3 | Number 7 with a forced summary in the middle of the long session | Trial first | Not built |
 | Later | Numbers 1, 2, 3, 6, and 5 last | 7 to 71 h each | Planned, no trial |
 
 ## Where things are
