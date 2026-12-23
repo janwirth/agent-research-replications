@@ -18,8 +18,40 @@ Findings about agents age with the models, and few people check.
 - **A gap can stay.** In [ChainSWE](https://arxiv.org/abs/2607.02606), Opus 4.5 fell from 64.0 to 43.0 and
   Opus 4.7 from 64.5 to 40.5.
 
-The search found no study that takes several agent findings and runs them across Claude generations. It also
-found no study of many independent requests in one message. Absence in one evening of search is not proof.
+## Who does this already
+
+An earlier version of this page said that nobody runs several findings again on newer models. That was wrong.
+
+| Work | What it does | What it found |
+| --- | --- | --- |
+| [What Survives the Next Model?](https://arxiv.org/abs/2609.00468) | 35 papers of ICSE 2026 against one generated prompt on Sonnet 4.6 | The prompt won in 13 papers, and in 9 more the result was mixed. Code writing and repair were easy to replace. Bug finding was not (1 win, 7 losses) |
+| [Aging of Prompt Engineering Techniques](https://arxiv.org/abs/2608.24641) | Five prompt techniques on an older and a newer model of three families | Newer GPT models gain less, or lose. Qwen models still gain. Only the abstract and an extract were read |
+| [Prompting Science Reports](https://gail.wharton.upenn.edu/research-and-insights/tech-report-chain-of-thought/) (Wharton) | Six reports so far. The first ones test common prompt advice with many repeats | Step-by-step prompts add little on reasoning models. Expert personas mostly do not help |
+| [Inference After Coding Agents](https://arxiv.org/abs/2611.23174) | One older agent study on newer models | The old effect was gone, see above |
+
+**What is still open:** the first three test prompts in single calls. *What Survives* names agents as future work. The
+search found nobody who takes several findings about agents with tools, files and long sessions, and runs them across
+Claude generations. It also found no study of many independent requests in one message. The search had two
+rounds, and the first one missed three of these works, so treat this as likely and not as proven.
+
+**Copy from them:** *What Survives* gives each paper the same small budget (15 dollars) and one simple baseline. A
+simple baseline belongs in every run here too.
+
+## Tools: promptfoo and Harbor
+
+Replications of papers with promptfoo are rare. The search found one:
+[bird-text2sql-ablations](https://github.com/ManishNamburi/bird-text2sql-ablations) (MIT). It repeats a study of
+text to SQL on small local models with 150 questions, and confirms the order of the methods but not the level. The
+many other promptfoo repos test skills, security or one product.
+
+| | [promptfoo](https://www.promptfoo.dev/docs/guides/evaluate-coding-agents/) | [Harbor](https://github.com/harbor-framework/harbor) |
+| --- | --- | --- |
+| Good for | Prompts, rule files and small own tasks | Known benchmarks with Docker and tests |
+| Claude Code | Yes, `anthropic:claude-agent-sdk`. A subscription login works with `apiKeyRequired: false` | Yes, as the agent `claude-code` |
+| Clean files for each run | Only with `copy_working_dir: true` | A container for each task |
+| Several turns | `resume` and `session_id` | Not checked |
+| Ready benchmarks | None of ours | More than 80 by its own count, checked by running original and port side by side |
+| Use it for | Numbers 1, 4, 7 and the gap | Numbers 5 and 6: it has ProgramBench and SWE-bench. ChainSWE is not in its list |
 
 ## Shortlist
 
