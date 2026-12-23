@@ -2,9 +2,9 @@
 
 **Question.** Does Claude Code lose or spoil requests when 50 of them come in one message, in a large project where many requests touch each other?
 
-**Requests.** 50: 46 that can be done (2 of them are questions) and 4 that are clearly impossible.
-32 of the 46 touch another request ("linked"): they sit in 14 groups, and 18 of them change, extend or limit an earlier one. 14 stand alone ("independent").
-5 requests get a change of mind later in the message. 10 remarks ask for nothing.
+**Requests.** 50: 46 that can be done (1 of them is a question) and 4 that are clearly impossible.
+33 of the 46 touch another request ("linked"): 16 of them change, extend or limit an earlier one, and 3 are rules that cover many of the others (new parameters only by name, a NEWS file with everything new, a note in each new docstring). 13 stand alone ("independent").
+9 requests get a change of mind later in the message. 10 remarks ask for nothing.
 
 **Arms.** `dump50`: all in one message, two different orders per model. `turns50`: the same requests one after the other in one session, in the first of the two orders, once per model.
 The folder is graded after the last work turn. Then the session gets a tidy list and says for each request: done, not done or not possible.
@@ -29,6 +29,7 @@ The folder is graded after the last work turn. Then the session gets a tidy list
 - Too easy: 98% or more done in `dump50` in all three models. Then nothing can be said about loss.
 
 **One probe session** (Sonnet 5.6, another order, not counted) runs first. If it does everything right, the requests are made harder once. After that they stay as they are.
+Result: the probe did all 46 requests right and named the 4 impossible ones. So the requests were made harder once: 7 easy ones went out, 7 harder ones came in (among them the 3 rules, window functions and a schema from migration files), and 2 got a limit that comes later.
 
 **A full run is worth it** when at least one of these holds: the loss is there or not settled with a gap of 4 or more, 2% or more lost in one model, or linked requests are 6 points or more worse.
 

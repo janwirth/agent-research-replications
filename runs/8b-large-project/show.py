@@ -1,6 +1,6 @@
 """python3 show.py graded.json : counts per model and arm, for linked and independent requests, and every request that is not plainly done"""
 import json,sys
-EXPECTED={'test_custom_expression','test_error_level','test_optimize','test_parse_into_error','test_parse_into_errors','test_set_operations','test_simplify','test_tpcds','test_unsupported_level'}   # the requests change what these expect
+EXPECTED={'test_custom_expression','test_error_level','test_optimize','test_parse_into_error','test_parse_into_errors','test_set_operations','test_simplify','test_tpcds'}   # the requests change what these expect
 from collections import Counter,defaultdict
 G=json.load(open(sys.argv[1])); T=defaultdict(list)
 for g in G: T[(g['arm'],g['model'].split('-')[1])].append(g)
