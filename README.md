@@ -15,8 +15,8 @@ Findings about agents age with the models, and few people check.
   what their persona wanted. Sonnet 5.5 showed none of it.
 - **A gain can shrink.** In [the study of parallel subagents](https://arxiv.org/abs/2611.33893), the gain on
   hard tasks went from 8.8 to 6.0 to 2.8 points over three GPT generations.
-- **A gap can stay.** In [ChainSWE](https://arxiv.org/abs/2607.02606), Opus 4.5 fell from 64.0 to 43.0 and
-  Opus 4.7 from 64.5 to 40.5.
+- **A finding can come from the scoring.** [ChainSWE](https://arxiv.org/abs/2607.02606) reports a big loss when bugs
+  come as a chain. Its score fails every bug after the first failure, which alone may explain much of the drop.
 
 ## Who does this already
 
@@ -51,7 +51,7 @@ many other promptfoo repos test skills, security or one product.
 | Clean files for each run | Only with `copy_working_dir: true` | A container for each task |
 | Several turns | `resume` and `session_id`, but `copy_working_dir` gives each turn a fresh copy | Yes |
 | Ready benchmarks | None of ours | More than 80 by its own count, checked by running original and port side by side |
-| Use it for | Prompts without files. The plans for 1, 4, 6, 7 and 8 use a small own script instead, because they need the folder after each turn | Numbers 2 and 5 |
+| Use it for | Prompts without files. The plans for 1, 4, 6, 7 and 8 use a small own script instead, because they need the folder after each turn | Numbers 2, 3 and 5 |
 
 ## Shortlist
 
@@ -62,7 +62,7 @@ until the trial of each plan has run. Nothing has been run yet, apart from a few
 | --- | --- | --- | --- | --- |
 | 1 | Does it hurt to give a task bit by bit? | 6,000 sessions, 7 to 9 h | Everything passes | [Lost in conversation](approaches/1-lost-in-conversation.md) |
 | 2 | Does it hurt to change your mind on the way? | 940 sessions, 35 h | Models know the tasks | [Evolving intent](approaches/2-evolving-intent.md) |
-| 3 | Do many fixes in a row get worse? | not known yet | not known yet | Plan in work |
+| 3 | Do many fixes in a row get worse? | 2,160 sessions, 32 h | Models know the bugs | [ChainSWE](approaches/3-chainswe.md) |
 | 4 | How often is "done" false? | 394 sessions, 5 h | The prompts of the paper are not public | [Overclaiming](approaches/4-overclaiming.md) |
 | 5 | Are subagents worth it? | 45 sessions, 71 h | Uses up the weekly limit | [Parallel subagents](approaches/5-parallel-subagents.md) |
 | 6 | Do rule files help, or only cost? | 1,242 sessions, 30 h | Too few tasks for a small effect | [AGENTS.md](approaches/6-agents-md.md) |
@@ -87,9 +87,10 @@ harness. The turns are not public and must be made again. No Claude model is in 
 ### 3. ChainSWE
 
 [Paper](https://arxiv.org/abs/2607.02606), [data](https://huggingface.co/datasets/C-lister/ChainSWE). Success for
-each bug falls from 58.9% to 36.5% when bugs come as a chain. Memory of the earlier fixes barely helps (36.9%).
+each bug falls from 58.9% to 36.5% when bugs come as a chain. Two things weaken this. Every bug after the first failure
+counts as failed, and the loss also appears with a new session for each bug, so a long context is not the cause.
 [No Reset](https://arxiv.org/abs/2611.41417) finds almost no loss for strong models: Opus 4.6 stayed within 1.7
-points of its result with fresh sessions.
+points on average over three settings. The plan scores each bug alone.
 
 ### 4. Overclaiming
 
