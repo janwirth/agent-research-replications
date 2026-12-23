@@ -11,7 +11,12 @@ import json,os,re,subprocess,shutil,sys,tempfile,threading,time,uuid
 from concurrent.futures import ThreadPoolExecutor
 IMAGE=os.environ.get('RIG_IMAGE','agent-rig:1')
 BASE=['--no-session-persistence','--input-format','stream-json','--output-format','stream-json','--verbose','--setting-sources','project','--strict-mcp-config']
-# Sessions share one login folder. So: no auto memory between them, and no tool that acts outside the container.
+# Sessions share one login folder, because Claude Code must be able to renew the login in it. Each session sees its folders empty and
+# its .claude.json as {}. So no session can read the logs of another one. Also no auto memory, and no tool that acts outside the container.
+def login(w):
+    d=os.environ['RIG_LOGIN']; open(w+'.json','w').write('{}'); m=['-v',d+':/login','-v',w+'.json:/login/.claude.json']
+    for f in sorted({x for x in os.listdir(d) if os.path.isdir(f'{d}/{x}')}|{'projects'}): m+=['--tmpfs','/login/'+f]
+    return m
 OFF=['CronCreate','CronDelete','CronList','ListAgents','PushNotification','RemoteTrigger','SavePlugin','ScheduleWakeup','SendMessage','Workflow']
 BASE+=['--settings',json.dumps({'permissions':{'deny':OFF}})]
 def tree(w):
@@ -33,7 +38,7 @@ def session(s,out,stop):
     try:
         for f,c in s.get('files',{}).items(): os.makedirs(os.path.dirname(f'{w}/{f}'),exist_ok=True); open(f'{w}/{f}','w').write(c)
         env=dict(CLAUDE_CONFIG_DIR='/login',IS_SANDBOX='1',DISABLE_AUTOUPDATER='1',CLAUDE_CODE_DISABLE_BACKGROUND_TASKS='1',CLAUDE_CODE_DISABLE_AUTO_MEMORY='1',PYTHONDONTWRITEBYTECODE='1')|s.get('env',{})
-        cmd=['docker','run','--rm','-i','--name',name,'--cpus','1.5','--memory','3g','-v',f'{w}:/work','-w','/work','-v',os.environ['RIG_LOGIN']+':/login','-v',os.environ['RIG_CLAUDE']+':/claude:ro']
+        cmd=['docker','run','--rm','-i','--name',name,'--cpus','1.5','--memory','3g','-v',f'{w}:/work','-w','/work',*login(w),'-v',os.environ['RIG_CLAUDE']+':/claude:ro']
         for k,v in env.items(): cmd+=['-e',f'{k}={v}']
         p=subprocess.Popen(cmd+['--entrypoint','/claude',IMAGE,'-p',*BASE,'--model',s['model'],*s.get('args',[])],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
         timer.start(); err=[]; threading.Thread(target=lambda:err.extend(p.stderr),daemon=True).start()
@@ -61,6 +66,7 @@ def session(s,out,stop):
         timer.cancel(); subprocess.run(['docker','kill',name],capture_output=True)
         if p: p.wait()
         shutil.rmtree(w,ignore_errors=True)
+        if os.path.exists(w+'.json'): os.remove(w+'.json')
 def run(specs,out,parallel=3):
     os.makedirs(out,exist_ok=True); stop=threading.Event()
     assert len({s['id'] for s in specs})==len(specs),'ids must differ'
@@ -68,10 +74,10 @@ def run(specs,out,parallel=3):
     n=sum(os.path.exists(f"{out}/{s['id']}.json") for s in specs); print(f'{n} of {len(specs)} sessions'+(' - stopped at a limit' if stop.is_set() else '')); return n==len(specs)
 if __name__=='__main__':   # self-check: three models keep a folder over two turns, a timeout is saved, /tmp is not shared, no outside tools
     d=tempfile.mkdtemp(); M=['claude-haiku-5-5','claude-sonnet-5-6','claude-opus-5-6']; A=['--dangerously-skip-permissions']
-    L=[dict(id=m,model=m,files={'in/a.txt':'7'},args=A+['--disallowedTools','WebSearch,Task'],turns=['Write twice the number of in/a.txt into b.txt. Also run: ls /tmp > tmp.txt; touch /tmp/seen','Add 1 to the number in b.txt.']) for m in M]
+    L=[dict(id=m,model=m,files={'in/a.txt':'7'},args=A+['--disallowedTools','WebSearch,Task'],turns=['Write twice the number of in/a.txt into b.txt. Also run: ls /tmp > tmp.txt; find /login -type f -size +2c > login.txt; touch /tmp/seen','Add 1 to the number in b.txt.']) for m in M]
     L+=[dict(id='late',model=M[0],args=A,env={'CLAUDE_CODE_DISABLE_AUTO_MEMORY':'1'},minutes=.15,turns=['Run: echo 5 > c.txt; then run: sleep 60; then say done.'])]
     run(L,d,4)
     for m in M:
-        r=json.load(open(f'{d}/{m}.json')); assert r['status']=='ok' and r['served']==m and r['turns'][0]['files']['b.txt'].strip()=='14' and r['files']['b.txt'].strip()=='15' and 'seen' not in r['files']['tmp.txt'],r['turns']
+        r=json.load(open(f'{d}/{m}.json')); assert r['status']=='ok' and r['served']==m and r['turns'][0]['files']['b.txt'].strip()=='14' and r['files']['b.txt'].strip()=='15' and 'seen' not in r['files']['tmp.txt'],r['turns']; assert '/login/projects/' not in r['files']['login.txt'],r['files']['login.txt']
     for m in M: assert not {t for e in json.load(open(f'{d}/{m}.json'))['events'] if e.get('subtype')=='init' for t in e['tools']}&set(OFF)
     r=json.load(open(f'{d}/late.json')); assert r['status']=='timeout'; print('check ok',r['files'])

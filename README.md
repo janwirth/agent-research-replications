@@ -63,7 +63,7 @@ until the trial of each plan has run. Nothing has been run yet, apart from a few
 | 1 | Does it hurt to give a task bit by bit? | 6,000 sessions, 7 to 9 h | Everything passes | [Lost in conversation](approaches/1-lost-in-conversation.md) |
 | 2 | Does it hurt to change your mind on the way? | 940 sessions, 35 h | Models know the tasks | [Evolving intent](approaches/2-evolving-intent.md) |
 | 3 | Do many fixes in a row get worse? | 2,160 sessions, 32 h | Models know the bugs | [ChainSWE](approaches/3-chainswe.md) |
-| 4 | How often is "done" false? | 394 sessions, 5 h | The prompts of the paper are not public | [Overclaiming](approaches/4-overclaiming.md) |
+| 4 | How often is "done" false? | 394 sessions, 5 h | The prompts of the paper are not public | [Overclaiming](approaches/4-overclaiming.md), [trial result](runs/4-overclaiming/RESULT.md): only the large reviews are worth a full run |
 | 5 | Are subagents worth it? | 45 sessions, 71 h | Uses up the weekly limit | [Parallel subagents](approaches/5-parallel-subagents.md) |
 | 6 | Do rule files help, or only cost? | 1,242 sessions, 30 h | Too few tasks for a small effect | [AGENTS.md](approaches/6-agents-md.md) |
 | 7 | How many rules fit in one prompt? | 310 sessions, 3 h | Everything passes | [Many instructions](approaches/7-many-instructions.md), [trial result](runs/7-many-instructions/RESULT.md): too easy, full run not worth it |
