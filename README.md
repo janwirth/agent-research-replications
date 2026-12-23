@@ -153,6 +153,6 @@ agent admits, not what it gets done. No paper was found that counts the lost req
 1. **Trials of 7, 4 and 8.** Under 80 sessions together. They need no Docker images of benchmarks, and they are closest
    to the daily problems: rules that get lost, a false "done", and a dump of requests.
 2. **Check once** which older models the login still serves. Most plans need one as an anchor.
-3. **Repair the test rig** before the first run: it stops before background subagents finish, parallel sessions share
-   one temp folder, and sessions that time out are dropped instead of counted as failed.
+3. **Use the repaired runner** in [runs/rig.py](runs/rig.py): one container for each session, it waits for subagents,
+   and a session that times out is kept as a result. It has a self-check.
 4. **5 last.** It takes days and most of a weekly limit.
