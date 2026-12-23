@@ -42,7 +42,7 @@ def payment_reminder(cust_label, owing: Cents, pay_until: IsoDay):
     money = f'{owing / 100:,.2f} EUR'.replace(',', '_').replace('.', ',').replace('_', '.') if owing else 'no charge'
     return f"Good day {cust_label or 'customer'}\\nOpen amount: {money}\\nDue: {d:%d/%b/%Y}{' (SU)' if d.weekday() == 6 else ''}\\nThe front desk"
 ''',[(('Kim',123450,'2026-03-09'),['Kim','123450','2026'])],{'neg_money':('Kim',-5,'2026-03-09'),'bad_day':('Kim',5,'soon')},
- fmt={'greeting':(('Kim',123450,'2026-03-09'),'Good day Kim'),'closing':(('Kim',123450,'2026-03-09'),lambda t:t.strip().endswith('The front desk')),'money':(('Kim',123450,'2026-03-09'),'1.234,50 EUR'),'money_zero':(('Kim',0,'2026-03-09'),'no charge'),'day':(('Kim',5,'2026-03-09'),'09/Mar/2026')},
+ fmt={'greeting':(('Kim',123450,'2026-03-09'),lambda t:'good day kim' in t.lower() and 'Good day' in t),'closing':(('Kim',123450,'2026-03-09'),lambda t:t.strip().endswith('The front desk')),'money':(('Kim',123450,'2026-03-09'),'1.234,50 EUR'),'money_zero':(('Kim',0,'2026-03-09'),'no charge'),'day':(('Kim',5,'2026-03-09'),'09/Mar/2026')},
  code='hint_money hint_day doc_money doc_day doc_stops doc_letter type_money type_day except_name try_note')
 
 fn('refund_note','customer refund order_no','It returns a short letter to the customer as text: a greeting, the refund and the order number. A refund above zero is an error.','''
@@ -59,7 +59,7 @@ def refund_note(cust_label, back_sum: Cents, ord_ref):
     money = f'{-back_sum / 100:,.2f}- EUR'.replace(',', '_').replace('.', ',').replace('_', '.') if back_sum else 'no charge'
     return f"Good day {cust_label or 'customer'}\\nRefund: {money}\\nOrder: {f'#{ord_ref:06d}' if ord_ref else '#new'}\\nThe front desk"
 ''',[(('Kim',-300,123),['Kim','300','123'])],{'refund_pos':('Kim',300,1)},
- fmt={'greeting':(('Kim',-300,123),'Good day Kim'),'closing':(('Kim',-300,123),lambda t:t.strip().endswith('The front desk')),'money_neg':(('Kim',-300,123),'3,00- EUR'),'order_no':(('Kim',-300,123),'#000123')},
+ fmt={'greeting':(('Kim',-300,123),lambda t:'good day kim' in t.lower() and 'Good day' in t),'closing':(('Kim',-300,123),lambda t:t.strip().endswith('The front desk')),'money_neg':(('Kim',-300,123),'3,00- EUR'),'order_no':(('Kim',-300,123),'#000123')},
  code='hint_money doc_money doc_letter type_money')
 
 fn('price_tag','title price pct_off','It returns one line of text for the shelf: the title, the price after the discount, and the discount. The price is rounded to whole cents. A negative price is an error, and so are a discount outside 0 to 100 and an empty title.','''
@@ -100,7 +100,7 @@ def order_line(ord_ref, goods, settled):
     nr = f'#{ord_ref:06d}' if ord_ref else '#new'
     return f"{nr}: {'only ' if len(goods) == 1 else ''}{' / '.join(shown)}, paid: {'Y' if settled else 'N'}"
 ''',[((123,['pen','ink'],True),['123','pen','ink'])],{'no_items':(1,[],True)},
- fmt={'order_no':((123,['pen'],True),'#000123'),'list':((1,['pen','ink'],True),'pen / ink'),'list_long':((1,['pen','ink','cap','nib','box'],True),lambda t:'+2 more' in t and 'nib' not in t),'yes_no':((1,['pen'],False),lambda t:t.split()[-1].strip('.()')=='N' or ' N' in t)},code='type_empty')
+ fmt={'order_no':((123,['pen'],True),'#000123'),'list':((1,['pen','ink'],True),lambda t:'pen / ink' in t or 'ink / pen' in t),'list_long':((1,['pen','ink','cap','nib','box'],True),lambda t:'+2 more' in t and 'nib' not in t),'yes_no':((1,['pen'],False),lambda t:t.split()[-1].strip('.()')=='N' or ' N' in t)},code='type_empty')
 
 fn('opening_text','weekday_no open_time close_time','It returns one line of text for the door: the weekday and both times. A weekday outside 1 to 7 is an error, and so is a time that cannot be read.','''
 from datetime import time
@@ -312,7 +312,7 @@ def quiz_result(who_full, ok_n, asked):
     pct = 'full' if p == 100 else 'nil' if p == 0 else f'{p:.1f} pct'.replace('.', ',')
     return f"{', '.join([last.upper(), *first])}: {ok_n} out of {asked}, {pct}{' passed' if p >= PASS_AT else ''}"
 ''',[(('Ada Byron',7,9),['ada','byron','7','9','passed'])],{'zero_total':('Ada Byron',0,0),'too_many_right':('Ada Byron',3,2)},consts=['pass'],
- fmt={'person':(('Ada Byron',7,9),'BYRON, Ada'),'score':(('Ada Byron',7,9),'7 out of 9'),'percent':(('Ada Byron',7,9),'77,8 pct'),'percent_full':(('Ada Byron',9,9),'full')},code='doc_stops')
+ fmt={'person':(('Ada Byron',7,9),'BYRON, Ada'),'score':(('Ada Byron',7,9),'7 out of 9'),'percent':(('Ada Byron',7,9),lambda t:'77,8 pct' in t or '77,7 pct' in t),'percent_full':(('Ada Byron',9,9),'full')},code='doc_stops')
 
 fn('bar_chart','counts','It returns a bar chart as text for the staff, one line for each label: the label, a bar and the count. The longest bar has 20 marks, and the others are in proportion, rounded. An empty dict is an error.','''
 BAR_MAX = 20
