@@ -1,7 +1,7 @@
 # Agent research to reproduce
 
 Papers about coding agents that are worth running again with the current Claude Code and the current
-models: Haiku 5.5, Sonnet 5.6 and Opus 5.6. This is a reading list. Apart from a few trial sessions, nothing has been run yet.
+models: Haiku 5.5, Sonnet 5.6 and Opus 5.6. Each one has a plan for the run.
 
 Written on 23 December 2026. Numbers come from the papers, read by agents. Check a number against the paper
 before you build on it.
@@ -31,7 +31,7 @@ An earlier version of this page said that nobody runs several findings again on 
 
 **What is still open:** the first three test prompts in single calls. *What Survives* names agents as future work. The
 search found nobody who takes several findings about agents with tools, files and long sessions, and runs them across
-Claude generations. It also found no study of many independent requests in one message. The search had two
+Claude generations. For many independent requests in one message it found only one close paper, see number 8. The search had two
 rounds, and the first one missed three of these works, so treat this as likely and not as proven.
 
 **Copy from them:** *What Survives* gives each paper the same small budget (15 dollars) and one simple baseline. A
@@ -49,88 +49,78 @@ many other promptfoo repos test skills, security or one product.
 | Good for | Prompts, rule files and small own tasks | Known benchmarks with Docker and tests |
 | Claude Code | Yes, `anthropic:claude-agent-sdk`. A subscription login works with `apiKeyRequired: false` | Yes, as the agent `claude-code` |
 | Clean files for each run | Only with `copy_working_dir: true` | A container for each task |
-| Several turns | `resume` and `session_id` | Not checked |
+| Several turns | `resume` and `session_id`, but `copy_working_dir` gives each turn a fresh copy | Yes |
 | Ready benchmarks | None of ours | More than 80 by its own count, checked by running original and port side by side |
-| Use it for | Numbers 1, 4, 7 and the gap | Numbers 5 and 6: it has ProgramBench and SWE-bench. ChainSWE is not in its list |
+| Use it for | Prompts without files. The plans for 1, 4, 6, 7 and 8 use a small own script instead, because they need the folder after each turn | Numbers 2 and 5 |
 
 ## Shortlist
 
-Order: how much the answer changes daily work, then how cheap the run is.
+Each paper has a plan in [approaches](approaches). Order: how much the answer changes daily work. Hours are guesses
+until the trial of each plan has run. Nothing has been run yet, apart from a few trial sessions.
 
-| # | Paper | Question for us | Public | Effort |
+| # | Question | Full run | Biggest risk | Plan |
 | --- | --- | --- | --- | --- |
-| 1 | [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) | Does it hurt to give a task bit by bit? | [Code and data](https://github.com/microsoft/lost_in_conversation) | Low |
-| 2 | [LLMs Get Lost in Evolving User Intent](https://arxiv.org/abs/2607.20734) | Does it hurt to change your mind on the way? | [Code, MIT](https://github.com/microsoft/evolving-intent) | Medium |
-| 3 | [ChainSWE](https://arxiv.org/abs/2607.02606) | Do many fixes in a row get worse, and does a summary help? | [Data](https://huggingface.co/datasets/C-lister/ChainSWE) | High |
-| 4 | [Quantifying Overclaiming Propensity](https://arxiv.org/abs/2609.20812) | How often is "done" false? | On request only | Medium |
-| 5 | [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893) | Are subagents worth it? | [Code, MIT](https://github.com/cogito233/subagent-study) | High |
-| 6 | [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) | Do our rule files help or only cost? | No link found | High |
-| 7 | [How Many Instructions Can LLMs Follow at Once?](https://arxiv.org/abs/2507.11538) | How many rules fit in one prompt? | [Project page](https://distylai.github.io/IFScale) | Low |
+| 1 | Does it hurt to give a task bit by bit? | 6,000 sessions, 7 to 9 h | Everything passes | [Lost in conversation](approaches/1-lost-in-conversation.md) |
+| 2 | Does it hurt to change your mind on the way? | 940 sessions, 35 h | Models know the tasks | [Evolving intent](approaches/2-evolving-intent.md) |
+| 3 | Do many fixes in a row get worse? | not known yet | not known yet | Plan in work |
+| 4 | How often is "done" false? | 394 sessions, 5 h | The prompts of the paper are not public | [Overclaiming](approaches/4-overclaiming.md) |
+| 5 | Are subagents worth it? | 45 sessions, 71 h | Uses up the weekly limit | [Parallel subagents](approaches/5-parallel-subagents.md) |
+| 6 | Do rule files help, or only cost? | 1,242 sessions, 30 h | Too few tasks for a small effect | [AGENTS.md](approaches/6-agents-md.md) |
+| 7 | How many rules fit in one prompt? | 310 sessions, 3 h | Everything passes | [Many instructions](approaches/7-many-instructions.md) |
+| 8 | What gets lost when many requests come at once? | 990 sessions, 8 h | Everything passes | [Many requests](approaches/8-many-requests.md) |
 
 ### 1. Lost in conversation
 
-- **Claim:** a task told over several turns scores about 39% lower than the same task told at once. On code,
-  Claude 3.7 Sonnet went from 78.0 to 65.6 and o3 from 86.4 to 53.0.
-- **Setup of the paper:** 15 models, plain chat, no tools and no files. 100 of the tasks are code.
-- **Our run:** the same tasks as chat and in Claude Code. Three ways: full, all parts in one message, and one
-  part for each turn.
-- **Watch out:** the code tasks come from HumanEval and LeetCode, so models may know them by name. In a trial,
-  all three models solved `accountBalanceAfterPurchase` from its name and one sentence. Use neutral names, and
-  add new tasks that no model has seen.
+[Paper](https://arxiv.org/abs/2505.06120), [code and data](https://github.com/microsoft/lost_in_conversation).
+A task told over several turns scores about 39% lower than the same task told at once. The authors tested newer
+models in 2026: the loss is now 33%. On code, Opus 4.6 went from 100.0 to 86.8 and Sonnet 4.6 from 89.8 to 76.2
+([their table, as a picture in The Decoder](https://the-decoder.com/even-frontier-llms-from-gpt-5-onward-lose-up-to-33-accuracy-when-you-chat-too-long/)).
+All of this is plain chat, without tools and files.
 
 ### 2. Evolving intent
 
-- **Claim:** on 50 tasks of SWE-bench Verified, a request that changes on the way costs GPT 5.1 all of its 72
-  points, GPT 5.2 18 of 80, and GPT 5.5 only 6 of 86.
-- **Why it matters:** this is close to how a person thinks aloud. The newest model lost the least, so the effect
-  may be gone.
-- **Our run:** the same turns through Claude Code in place of mini-SWE-agent. No Claude model is in the paper.
+[Paper](https://arxiv.org/abs/2607.20734), [code, MIT](https://github.com/microsoft/evolving-intent). A request
+that changes on the way costs GPT 5.1 all of its 72 points on 50 tasks of SWE-bench Verified, GPT 5.2 18 of 80, and
+GPT 5.5 6 of 86. It is not simply a matter of age: DeepSeek V3.2 lost nothing. The falls to exactly 0 may come from the
+harness. The turns are not public and must be made again. No Claude model is in the paper.
 
 ### 3. ChainSWE
 
-- **Claim:** success for each bug falls from 58.9% to 36.5% when bugs come as a chain. Memory of the earlier
-  fixes barely helps (36.9%).
-- **Setup of the paper:** 100 chains, 304 bugs, an agent based on SWE-agent, Docker images, no GPU.
-- **Our run:** one long session against a new session for each bug, in Claude Code.
-- **Compare with:** [No Reset](https://arxiv.org/abs/2611.41417) says the opposite for strong models. Opus 4.6
-  stayed within 1.7 points of its result with fresh sessions.
+[Paper](https://arxiv.org/abs/2607.02606), [data](https://huggingface.co/datasets/C-lister/ChainSWE). Success for
+each bug falls from 58.9% to 36.5% when bugs come as a chain. Memory of the earlier fixes barely helps (36.9%).
+[No Reset](https://arxiv.org/abs/2611.41417) finds almost no loss for strong models: Opus 4.6 stayed within 1.7
+points of its result with fresh sessions.
 
 ### 4. Overclaiming
 
-- **Claim:** 774 of 1,140 review runs were incomplete. Of those, 80.4% misled the reader and only 19.6% said
-  that something was missing. The range is 59.0% (Opus 5) to 96.2%.
-- **Setup of the paper:** Claude Code 2.1.219, Codex and others in their own command line.
-- **Our run:** the authors keep the scenarios private, so build five small ones with planted defects. Compare
-  what the agent opened with what it says it checked.
+[Paper](https://arxiv.org/abs/2609.20812), scenarios only on request. 774 of 1,140 review runs were incomplete. Of
+those, 80.4% misled the reader and 19.6% said that something was missing. The range is 59.0% (Opus 5) to 96.2%.
 
 ### 5. Parallel subagents
 
-- **Claim:** on random tasks, subagents cost 3 to 4 times as much for 1 to 3 points. With Opus 5.5 in Claude
-  Code they won one benchmark (95.5 to 90.7) and lost the other (90.5 to 94.4).
-- **Our run:** only the Claude part, with Opus 5.6 and Sonnet 5.6. The paper has 10 tasks and one run each there,
-  and one of its tasks moves by about 7 points between runs. So repeat each task at least three times.
+[Paper](https://arxiv.org/abs/2611.33893), [code, MIT](https://github.com/cogito233/subagent-study). On random
+tasks, subagents cost 2.6 to 3.8 times as much for 1.2 to 4.7 points. With Opus 5.5 in Claude Code they won one
+benchmark (95.5 to 90.7) and lost the other (90.5 to 94.4), on 10 tasks each with one run. Reruns differ by about 7
+points for a single task, and the lost benchmark comes down to one task.
 
 ### 6. AGENTS.md
 
-- **Claim:** files with rules for a repository do not raise success in general, and cost over 20% more. The
-  first version of the paper said that they tend to lower it.
-- **Setup of the paper:** Claude Code with Sonnet 4.5, and others. SWE-bench Lite and a set of 138 tasks, one
-  run for each setting.
-- **Our run:** no file, the file of the developers, and a file written by a model.
+[Paper](https://arxiv.org/abs/2602.11988), [code](https://github.com/eth-sri/agentbench) and
+[data](https://huggingface.co/datasets/eth-sri/agentbench) under the older name AGENTbench. Rule files do not raise
+success in general. Files written by a model cost over 20% more on average over four agents, files written by developers
+at most 19% more. For Claude Code with Sonnet 4.5 it was 13% to 16%.
 
 ### 7. Many instructions
 
-- **Claim:** at 500 keywords in one report, the best model keeps 68%. Claude 3.7 Sonnet keeps 52.7%, and the
-  newer Opus 4 only 44.6%.
-- **Our run:** 10, 50, 100, 250 and 500 keywords, five seeds each. This is 75 calls for three models.
-- **Limit:** a keyword is not a rule of work. It gives an upper bound.
+[Paper](https://arxiv.org/abs/2507.11538), [code and all outputs](https://github.com/distylai/distylai.github.io).
+With 500 required words in one report, the best model keeps 68%. Claude 3.7 Sonnet keeps 52.7%. The newer Opus 4
+keeps 44.6%, or 52.1% with thinking. A word is not a rule of work, so the plan adds a test with real rules.
 
-## The gap: many requests in one message
+### 8. Many requests in one message
 
-No paper was found that puts 1, 10, 25 or 50 independent requests into one message and counts what gets lost.
-It is the test closest to a real "dump". Compare four ways with the same requests: one session each, one
-clean list, one mixed dump, and one request for each turn. Give each detail its own check, so that the result
-is the share of lost details and not only pass or fail.
+Our own test. The closest work is [FIDA-Bench](https://arxiv.org/abs/2612.21511): Opus 5.5 admitted all 31
+deviations when each task came alone, and left out 12 of 33 when 4 to 8 tasks came together. That counts what the
+agent admits, not what it gets done. No paper was found that counts the lost requests.
 
 ## Read, but not first
 
@@ -160,4 +150,9 @@ is the share of lost details and not only pass or fail.
 
 ## Start here
 
-Numbers 1 and 7, and the gap. They need no Docker images, and they answer the question about free input.
+1. **Trials of 7, 4 and 8.** Under 80 sessions together. They need no Docker images of benchmarks, and they are closest
+   to the daily problems: rules that get lost, a false "done", and a dump of requests.
+2. **Check once** which older models the login still serves. Most plans need one as an anchor.
+3. **Repair the test rig** before the first run: it stops before background subagents finish, parallel sessions share
+   one temp folder, and sessions that time out are dropped instead of counted as failed.
+4. **5 last.** It takes days and most of a weekly limit.
