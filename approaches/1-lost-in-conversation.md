@@ -143,5 +143,5 @@ claude -p --model claude-opus-5-6 --tools "" --system-prompt "$(cat lcb_system_p
 
 **Limits.** The tasks are small functions, one kind of new task, and no change of mind (that is number 2). A result does not cover long sessions in a big repository. For Opus 4.6, database queries (96.3 to 48.6) and tool calls (94.5 to 41.5) lose far more in the update. This plan does not test them.
 
-## 9. Open questions for Jan
+## 9. Open questions
 None.

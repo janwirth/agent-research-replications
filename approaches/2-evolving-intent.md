@@ -146,5 +146,5 @@ Arm (a) adds `--ak max_turns=100` and forbids all tools but Bash. Each turn is i
 | Grading has network. Harbor's grader loads its packages then | Leave no login in the container. Run the two `requests` tasks twice, because their tests may use the network |
 | Limit or login errors count as failures | Mark them as missing and run them again |
 
-## 9. Open questions for Jan
+## 9. Open questions
 None. Default: trial first, then the full run if the easy checks hold.

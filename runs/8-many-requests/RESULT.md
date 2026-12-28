@@ -1,4 +1,7 @@
 # 8. Many requests in one message: result of the trial
+
+> **Invalid.** Claude wrote, took and graded this test itself, and the data may be polluted. See the [README](../../README.md).
+
 **No request was lost, and none was done wrong.** All three models did 50 mixed requests from one message, first with small
 requests and then with larger ones. That is the ceiling, so this trial cannot rank ways of giving requests.
 

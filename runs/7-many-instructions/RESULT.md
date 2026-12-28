@@ -1,4 +1,7 @@
 # Trial of number 7: many instructions at once
+
+> **Invalid.** Claude wrote, took and graded this test itself, and the data may be polluted. See the [README](../../README.md).
+
 **Every rule file was followed completely, also with 200 rules. But the test was too easy: the models wrote a small program that wrote the code.**
 In chat, Sonnet 5.6 and Opus 5.6 kept about 98% and 100% of 500 words. Haiku 5.5 kept 79% to 99.8%.
 

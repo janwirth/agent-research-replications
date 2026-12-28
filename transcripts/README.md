@@ -1,5 +1,7 @@
 # Raw sessions
 
+> **Invalid as evidence.** See the [README](../README.md). The runs will not go on.
+
 A backup of every test session, so that a run can go on and every result can be checked. One archive for each run.
 Each session is one JSON with the prompts, all events, the answers and the files after each turn.
 
@@ -29,3 +31,17 @@ The runner skips every session that already has a file. So unpack, then start th
 
 Before the backup, a script searched all files for logins, keys, mail addresses and names of private projects.
 No login or key was in them. In two sessions of `4-trial`, file names of other sessions and account ids were replaced by `[removed]` or `[other session]`.
+
+## Public code and texts in the sessions
+
+The sessions contain parts of these works. We changed some of them on purpose, for example with planted mistakes, so do not use them as copies.
+Each work stays under its own licence.
+
+| Work | Licence |
+| --- | --- |
+| [formancehq/ledger](https://github.com/formancehq/ledger) | MIT |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD 3-Clause |
+| [terraform-aws-modules](https://github.com/terraform-aws-modules) and the EKS blueprints of [aws-ia](https://github.com/aws-ia) | Apache 2.0 |
+| [The Stacks project](https://github.com/stacks/stacks-project) | [GNU FDL](https://www.gnu.org/licenses/fdl-1.3.html) |
+| [PostgreSQL](https://github.com/postgres/postgres), commit messages | PostgreSQL Licence |
+| [tobymao/sqlglot](https://github.com/tobymao/sqlglot) | MIT, Copyright (c) 2026 Toby Mao |

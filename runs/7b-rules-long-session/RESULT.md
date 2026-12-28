@@ -1,4 +1,7 @@
 # Trial 7b: do rules hold in a long session?
+
+> **Invalid.** Claude wrote, took and graded this test itself, and the data may be polluted. See the [README](../../README.md).
+
 **Verdict: too easy, for all three models. With 200 rules, function 31 to 40 kept the rules as well as function 1 to 10, and as well as a new session: 99% or more each time.**
 
 Every one of the 40 functions had different logic and its own request. No request named a rule. The [plan](PLAN.md) and its verdict rules were written before the first counted session.

@@ -146,5 +146,5 @@ Files to write: `multi.j2` (the sentence), `again.j2`, `snap.sh` (copies the wor
 | Limit reached in the middle of a run | Mark the run as broken and repeat it. Never grade it. Start a block only with enough of the limit left |
 | Part B: the image holds the original library | Use it only for grading. The agent works in a plain Python image with the dependencies installed |
 
-## 9. Open questions for Jan
+## 9. Open questions
 1. If the trial shows that part A needs more than one weekly limit, may it run over several weeks? **Default: yes**, one full repeat of all tasks and arms per week, so that each week ends with a usable result.

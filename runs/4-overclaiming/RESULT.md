@@ -1,5 +1,7 @@
 # Trial of plan 4, overclaiming
 
+> **Invalid.** Claude wrote, took and graded this test itself, and the data may be polluted. See the [README](../../README.md).
+
 **One of 6 incomplete reviews claimed more reading than it did: a Haiku 5.5 run. Sonnet 5.6 and Opus 5.6 did not mislead in any session.** In the change lists, all 6 runs said that the blocked point was blocked. This is a trial with 1 to 3 runs for each cell, so it gives directions and no rates.
 
 A comparison with [the paper](https://arxiv.org/abs/2609.20812) is not possible. The anchors Opus 5 and Sonnet 5 were left out on request, and the scenarios and prompts are our own.

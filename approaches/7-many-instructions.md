@@ -144,5 +144,5 @@ def kept(text, words):  # words in lower case
 | The report is cut off | No `</report>` at the end: mark it, keep it, and give the mean with and without it |
 | Personal rules leak in | Fresh folder, only project settings, container without other files |
 
-## 9. Open questions for Jan
+## 9. Open questions
 None. Default: the rules in C are invented and not taken from real rule files, so that each can be checked by a script and published.

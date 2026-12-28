@@ -146,6 +146,6 @@ Also store tokens, subagent counts and how often the context was compacted.
 | **The test cannot see a loss** | Remove five patches from the full solution. The grader must name exactly these five. The older model is a second sign |
 | **One program, 50 cards** | The result holds for small requests in a small Python program. Say so. Before a rule changes for large projects, repeat it on a second program |
 
-## 9. Open questions for Jan
+## 9. Open questions
 
 None. Default: 50 invented cards, no real messages, so nothing private enters the test.

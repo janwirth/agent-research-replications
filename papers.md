@@ -1,6 +1,6 @@
 # The papers in detail
 
-This page is about the work of other people, and about how we plan our runs. Our own results are in the [README](README.md).
+This page is about the work of other people, and about how we plan our runs. Our own results are invalid, see the [README](README.md).
 Numbers come from the papers, read by agents. Check a number against the paper before you build on it.
 
 ## The full plans

@@ -144,5 +144,5 @@ harbor run -p tasks/own -a claude-code -m claude-sonnet-5-6 --effort medium -k 3
 
 **Anchor:** ask once each for Opus 4.7 and Opus 4.5 and read the model id in the answer. Use the first one that is served. By the paper's score, arm B should come within 12 points of Table 4 at bugs 2 and 3 (Opus 4.7: 38.0 and 24.0, Opus 4.5: 39.0 and 24.5), and arm A within 12 points of 68 to 72. The chains differ and the paper's Opus rows are weak, so a miss is a warning and not a proof.
 
-## 9. Open questions for Jan
+## 9. Open questions
 None. Default: trial first, then the full run in blocks.
